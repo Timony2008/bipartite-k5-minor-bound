@@ -1,0 +1,12 @@
+name = "dai604"
+version = "0.1.0"
+defaultTargets = ["Proof604"]
+
+[[require]]
+name = "planar_choosability"
+git = "https://github.com/jtraverso/planar-list-colouring.git"
+rev = "5b262124ae6c99661cf1e75bd0351cc7faab80c5"
+
+[[lean_lib]]
+name = "Proof604"
+roots = ["Arithmetic", "Graphs", "Minimal", "Patch", "Projection", "Small", "Reductions", "Counting", "Leaves", "Separator", "Rims", "Diamond", "Completion"]

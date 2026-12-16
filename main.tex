@@ -1,0 +1,191 @@
+\documentclass[letterpaper,reqno,11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[english]{babel}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\paperauthors}{Tianyue Dai}
+\title{A sharp edge bound for $K_5$-minor-free bipartite graphs of maximum degree at most six}
+\author{\paperauthors\\[3pt]\small\href{mailto:2600010764@stu.pku.edu.cn}{\texttt{2600010764@stu.pku.edu.cn}}}
+\date{December 17, 2026}
+\hypersetup{pdftitle={A sharp edge bound for K5-minor-free bipartite graphs of maximum degree at most six},pdfauthor={\paperauthors}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every simple bipartite graph on $n\ge3$ vertices with maximum degree at most six and no $K_5$ minor has at most $(5n-9)/2$ edges, with equality only for $K_{3,6}$. This answers a question of Chudnovsky, Scott, Seymour and Spirkl. The proof combines a local reduction around monochromatic triangles with a count of neighbourhood cycles in a Wagner decomposition of an edge-maximal completion.
+\end{abstract}
+
+
+
+\section{Introduction}
+
+Every bipartite graph with at least one vertex of minimum degree at least four contains a $K_5$ minor \cite[1.1]{CSSS}. For average degree the situation is different. The graphs $K_{3,t}$ have average degree tending to six and exclude $K_5$ as a minor. Indeed, at least two of five disjoint branch sets would avoid the side of order three, and those two could not be adjacent. Motivated by the large maximum degrees in this example, Chudnovsky, Scott, Seymour and Spirkl \cite[immediately after 1.1]{CSSS} asked whether average degree at least five suffices if the maximum degree is at most six.
+
+\begin{theorem}\label{main}
+Let $G$ be a finite simple bipartite graph with $n\ge3$ vertices and $m$ edges. If $\Delta(G)\le6$ and $G$ has no $K_5$ minor, then
+\[
+                       2m\le 5n-9.
+\]
+Equality holds if and only if $G$ is isomorphic to $K_{3,6}$.
+\end{theorem}
+
+In particular, the average degree in question forces the minor. The example $K_{3,6}$ has nine vertices and eighteen edges. It establishes sharpness of the additive constant.
+
+\paragraph{Outline.}
+Completing $G$ allows us to exploit triangular faces. In the completion, a vertex incident with no monochromatic edge typically has a cycle of monochromatic edges around it. Many such cycles might use the same edges in different pieces. We separate the vertices lying in monochromatic triangles into groups. A local reduction handles cycles confined to a group. For the others, we process the pieces from the leaves towards the root and charge at most two cycles to each edge we erase.
+
+\paragraph{Minimality.}
+Suppose the theorem fails, and take a smallest counterexample $G$. Thus
+\begin{equation}\label{bad}
+        2m\ge5n-9,\qquad G\not\cong K_{3,6}.
+\end{equation}
+For $3\le n\le7$ the inequality $m\le\lfloor n^2/4\rfloor$ gives $2m<5n-9$. Hence $n\ge8$. Deleting a vertex of degree at most two would reduce $2m$ by at most four and the right side by five, contradicting minimality. Consequently $\delta(G)\ge3$.
+
+We use the following comparison throughout. If a smaller graph $G'$ satisfies the hypotheses of the theorem, write $s=n-|V(G')|$ and $e=m-|E(G')|$. Then $2e<5s$ is impossible. If $2e=5s$, both graphs must attain equality in the bound and $G'\cong K_{3,6}$. This last possibility will matter in a single reduction.
+
+\section{A completion and its monochromatic edges}
+
+Fix a proper two-colouring of $G$. Add edges on the same vertex set to obtain an edge-maximal graph $H$ with no $K_5$ minor. Keep the original colours, and let $J$ be the spanning subgraph of $H$ consisting of the monochromatic edges. Put
+\[
+        q=|E(J)|,\qquad D=3n-6-|E(H)|.
+\]
+Since no edge of $G$ belongs to $J$,
+\begin{equation}\label{budget}
+                          m\le3n-6-D-q .
+\end{equation}
+Our aim is to cover the $n$ vertices by a count of at most $2D+2q$.
+
+By Wagner's theorem \cite{Diestel,Wagner}, $H$ is obtained by recursively pasting plane triangulations and copies of the Wagner graph along edges or triangles, keeping all edges of the common clique. The Wagner graph is an eight-cycle with its four opposite pairs joined.
+
+The pieces can be arranged in a tree in which adjacent pieces meet in their pasting clique and the pieces containing any given vertex form a connected subtree. To see this, observe that every clique lies in one piece. At any pasting a clique cannot meet both strict sides, so this follows by induction. Join the trees of the two sides by an edge between pieces containing the common clique. In particular, cutting any tree edge separates the pieces into two families whose vertex sets intersect precisely in the corresponding clique.
+
+A plane triangulation contributes zero to $D$ and a Wagner piece contributes six. Pasting on an edge adds one to the sum of the deficits, and pasting on a triangle leaves that sum unchanged. Thus $D=6b+a$ for $b$ Wagner pieces and $a$ edge pastings.
+
+Let $U$ be the set of nonisolated vertices of $J$ and $W=V(H)\setminus U$. From $W$ set aside the vertices in Wagner pieces or in the common edges of edge pastings. The remaining set $W_0$ satisfies
+\begin{equation}\label{discard}
+                  |W\setminus W_0|\le8b+2a\le2D .
+\end{equation}
+
+\begin{lemma}\label{rims}
+If $w\in W_0$, then $N_H(w)\subseteq U$. Its vertices have the same colour and support a spanning $2$-connected subgraph of $J[N_H(w)]$ formed from cycles of consecutive neighbours of $w$ in triangulation pieces.
+\end{lemma}
+\begin{proof}
+All neighbours of $w$ have the colour opposite to its own. In a triangulation of order at least four the neighbours in cyclic order around $w$ form a cycle, which we call a rim. Its edges belong to $J$. The pieces containing $w$ are all triangulations, joined along triangles containing $w$. On the two sides of such a join, the two rims both contain the other two vertices of that triangle. Only these two common vertices are needed, even if the triangle separates a piece. Two $2$-connected graphs sharing two vertices have a $2$-connected union.
+
+A piece isomorphic to $K_3$ contributes just the edge opposite $w$. Along a chain of such pieces containing $w$ the pasting triangle is unchanged. Some piece containing $w$ has order at least four since $d_H(w)\ge3$. Root the subtree there. Every subsequent $K_3$ piece has both of its neighbours of $w$ already present, and every subsequent larger piece contributes a rim sharing the two required vertices with the union so far. The union covers every neighbour of $w$.
+\end{proof}
+
+\section{The local reduction}
+
+On $U$ keep just those edges of $J$ that lie in triangles of $J$. Call the vertex sets of the nontrivial components of this graph \emph{groups}. Each group $A$ is monochromatic. Define
+\[
+            e_A=|E(J[A])|,\qquad W_A=\{w\in W_0:N_H(w)\subseteq A\}.
+\]
+Since every vertex has degree at least three, the sets $W_A$ are disjoint. Ordering the triangles in a group so that each after the first meets the preceding union gives
+\begin{equation}\label{tri}
+                     e_A\ge \left\lceil 3(|A|-1)/2\right\rceil .
+\end{equation}
+In fact, adding two new vertices requires three new edges, and adding one requires at least two. Edges of $J[A]$ outside the triangles only increase the count.
+
+\begin{lemma}\label{local}
+Every group $A$ satisfies $|W_A|\le 2e_A-|A|$.
+\end{lemma}
+\begin{proof}
+Write $h=|A|$, $e=e_A$, $w=|W_A|$ and $x=n-h-w$. Assume $w>2e-h$. Since $A$ is independent in $G$ and all neighbours of $W_A$ lie in $A$, deletion of $A\cup W_A$ removes at most $6h$ edges. Moreover $3w\le 6h$, by the minimum degree bound.
+
+\smallskip
+\noindent\emph{Groups with $h\ge4$.}
+By \eqref{tri}, $w\ge2h-2$ for odd $h$ and $w\ge2h-1$ for even $h$. In particular $5(h+w)>12h$. If $x\ge3$, deletion contradicts the comparison after \eqref{bad}. For $x\le2$ we have
+\[
+  5n-9-2m\ \ge\ 5(h+w+x)-9-12h-x(x-1)
+       \ \ge\ \begin{cases}
+           3h-19+x(6-x)& h\text{ odd},\\
+           3h-14+x(6-x)& h\text{ even}.
+         \end{cases}
+\]
+This is positive except possibly when $x=0$ and $h\in\{4,5\}$. Indeed, for odd $h\ge7$ and even $h\ge6$ the displayed constants are positive, and $x(6-x)\ge5$ for $x=1,2$. In the two remaining cases $w\le2h$ and $w>2e-h$ force $e=5$ and $6$, respectively.
+
+For $h=4$, the graph $J[A]$ is a $K_4$ minus one edge. At most one vertex of $W_A$ can see all of $A$ in $H$. With two such vertices, contract one to an endpoint of the missing edge and use the other as the fifth branch set. Thus $m\le3w+1$, giving $5n-9-2m\ge9-w>0$.
+
+For $h=5$, the six edges of $J[A]$ form two triangles with one common vertex. Indeed, equality in \eqref{tri} here requires adding the two vertices beyond the first triangle together. Every $2$-connected subgraph lies in one triangle, so Lemma~\ref{rims} gives $m\le3w$. Now $5n-9-2m\ge16-w>0$.
+
+\smallskip
+\noindent\emph{Groups with $h=3$.}
+Here $A$ is a triangle in $H$, and $4\le w\le6$. All $w$ vertices have all three neighbours in $A$ in $G$. Call the $x$ vertices outside $A\cup W_A$ the exterior.
+
+Suppose $x\le2$. Each exterior vertex has at most one exterior neighbour and no neighbour in $W_A$. Since its degree is at least three, it has a neighbour in $A$. Thus every exterior vertex has the colour opposite to that of $A$, so the exterior is independent. Minimum degree now gives $G=K_{3,w+x}$. The degree bound gives $w+x\le6$, whereas \eqref{bad} implies $6(w+x)\ge5(w+x)+6$. Hence $G\cong K_{3,6}$, a contradiction.
+
+Suppose $x\ge3$. Deletion gives a strict saving if $w\ge5$, or if $w=4$ and at most seventeen edges are removed. We are left with $w=4$ and all three vertices of $A$ of degree six in $G$. Exactly six edges run from $A$ to the exterior, two from each vertex. Let $\ell$ be the number of their distinct exterior endpoints, so $2\le\ell\le6$.
+
+If $\ell\ge3$, delete $W_A$ and replace $A$ by one vertex adjacent to those $\ell$ endpoints, keeping just the edges of $G$ on the exterior. This is a minor of $H$ by contraction of the triangle $A$. It is bipartite because the endpoints have the same colour, and its maximum degree is at most six. It has $n-6$ vertices and $m-18+\ell$ edges. The comparison forces $\ell=3$ and the new graph to be $K_{3,6}$. The new vertex has degree three, so each of its neighbours has degree six. Each such neighbour already has five exterior neighbours and could have received at most one edge from $A$ in $G$. This accounts for at most three of the six edges, a contradiction.
+
+Finally let $\ell=2$. Both endpoints see all of $A$. They belong to different components of the exterior, since otherwise contracting an exterior path to an edge would give a $K_5$ minor in $H$ together with $A$. If $x=3$, then $n=10$ and $m\le18+2=20$, contrary to \eqref{bad}. If $x\ge4$, delete $A\cup W_A$ and identify the two endpoints. To obtain this minor of $G$, keep one vertex of $A$ with just its edges to the two endpoints, delete the rest of $A\cup W_A$, and contract both edges of the resulting two-edge path. The endpoints have the same colour, lie in different exterior components and have exterior degrees at most three each. The new graph is simple and bipartite with maximum degree at most six. It has $n-8\ge3$ vertices and $m-18$ edges. Since $36<40$, the comparison again gives a contradiction.
+\end{proof}
+
+\section{Counting the remaining vertices}
+
+Partition $U$ into the groups and the remaining singleton parts. Contract each group in $J[U]$ to one vertex and delete the loops. In the resulting multigraph $B$, retain parallel edges separately, so each edge still identifies its original edge of $J$. Write
+\[
+  s=\text{number of singleton parts},\qquad
+  f=|E(B)|=q-\sum_A e_A,\qquad
+  R=W_0\setminus\bigcup_A W_A .
+\]
+
+\begin{lemma}\label{rank}
+We have $s+|R|\le 2f$.
+\end{lemma}
+\begin{proof}
+For each $w\in R$, the neighbours of $w$ meet at least two parts. By Lemma~\ref{rims}, the union of the rims of $w$ is connected, so some rim contains an edge between parts. Choose one such rim and record its triangulation piece. Contracting the groups and discarding the edges internal to parts projects this rim to a nonempty closed trail in $B$. No surviving edge is repeated, since the original rim was a cycle and we retained distinct edge identities. Thus the trail has at least two edges, and each singleton incident with an edge of the trail is incident with another edge of it.
+
+Root the tree of pieces and order the pieces so that descendants precede ancestors. For a nonroot piece $P$, at most one edge of $B$ in $P$ can also occur in any later piece. Indeed, the endpoints of the original edge must belong to the pasting clique between $P$ and its parent, by the subtree property. An edge pasting has only one edge. A triangle using both colours has only one monochromatic edge, and all edges of a monochromatic triangle disappear on contraction. The root has no later piece.
+
+Initially every singleton has an incident edge in $B$, by the definition of $U$. As long as any recorded trail remains, choose a trail from the earliest remaining piece. Erase one of its edges that occurs in no later piece. Such an edge exists by the preceding two paragraphs. Discard all remaining trails containing that edge. They all come from the chosen piece, and there are at most two of them. Indeed, the original edge has only two incident triangular faces in that piece, and the centre of a rim using it must be the third vertex of one of those faces.
+
+Every surviving trail is intact. Moreover, each singleton incident with the erased edge still has another incident edge on the chosen trail at the moment of erasure. Consequently no singleton becomes isolated. If $d$ edges have been erased when the process ends, then $|R|\le 2d$ and $s\le2(f-d)$. Adding proves the lemma.
+\end{proof}
+
+By Lemmas~\ref{local} and~\ref{rank},
+\[
+ |U|+|W_0| = \sum_A (|A|+|W_A|)+s+|R|
+     \le 2\sum_A e_A+2f=2q.
+\]
+Together with \eqref{discard} this gives $n\le2q+2D$. Substituting into \eqref{budget} yields $2m\le5n-12$, contradicting \eqref{bad}. This proves Theorem~\ref{main}.\hfill$\square$
+
+\begin{remark}
+The edge deletion in Lemma~\ref{rank} also has a cycle-space interpretation. Let $g$ be the number of groups and $c$ the number of components of $B$. Regard the projected trails as vectors over $\mathbb F_2$ with one coordinate per edge of $B$. The trails chosen at the successive deletion steps are linearly independent. Indeed, each contains its own erased edge and none of the edges erased earlier. Restricting to these coordinates gives a triangular matrix with diagonal entries one.
+
+The binary cycle space of $B$ has dimension $f-s-g+c$. To see this, fix a spanning forest. Each edge outside the forest yields a fundamental cycle, possibly of length two. These cycles are independent by their nonforest coordinates, and they span because the only even subgraph of a forest is empty. Thus $|R|\le 2(f-s-g+c)$. Every component contains a group or at least two singleton parts, so $2c\le2g+s$. This recovers $s+|R|\le 2f$.
+\end{remark}
+
+\paragraph{Author contribution and use of AI.}
+Tianyue Dai participated throughout the development of the proof. OpenAI Codex assisted with the mathematical arguments, the preparation of the manuscript and the development of accompanying Lean code. The Lean formalization is partial. It verifies several reductions and the counting argument under explicit hypotheses. The construction of the required data from the decomposition and some local reductions remain to be formalized.
+
+\smallskip
+\noindent{\small Preprint v1. \textcopyright\ 2026 Tianyue Dai. All rights reserved.}
+
+\begin{thebibliography}{9}
+\bibitem{CSSS} M. Chudnovsky, A. Scott, P. Seymour and S. Spirkl,
+\href{https://doi.org/10.1016/j.jctb.2023.08.005}{Bipartite graphs with no $K_6$ minor},
+\emph{J. Combin. Theory Ser. B} \textbf{164} (2024), 68--104.
+\bibitem{Diestel} R. Diestel, \emph{Graph Theory}, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+\href{https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch7.pdf}{Chapter 7, Theorem 7.3.4}.
+\bibitem{Wagner} K. Wagner, \href{https://doi.org/10.1007/BF01594196}{\"Uber eine Eigenschaft der ebenen Komplexe}, \emph{Math. Ann.} \textbf{114} (1937), 570--590.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,35 @@
+ℹ [1/354] Replayed Arithmetic
+info: Arithmetic.lean:73:0: 'Dai604.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1264/1317] Replayed Graphs
+info: Graphs.lean:121:0: 'Dai604.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Graphs.lean:122:0: 'Dai604.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1265/1317] Replayed Minimal
+info: Minimal.lean:94:0: 'Dai604.Minimal.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minimal.lean:95:0: 'Dai604.reduceToMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1266/1317] Replayed Patch
+info: Patch.lean:107:0: 'Dai604.Patch.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Patch.lean:108:0: 'Dai604.Patch.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1267/1317] Replayed Projection
+info: Projection.lean:74:0: 'Dai604.projectedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1268/1317] Replayed Small
+info: Small.lean:133:0: 'Dai604.Patch.largeExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1269/1317] Replayed Reductions
+info: Reductions.lean:67:0: 'Dai604.noContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reductions.lean:68:0: 'Dai604.noIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8968/9026] Replayed Separator
+info: Separator.lean:81:0: 'Dai604.Separation.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8972/9026] Replayed Diamond
+info: Diamond.lean:93:0: 'Dai604.diamondUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9022/9026] Replayed Leaves
+info: Leaves.lean:80:0: 'Dai604.planarExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Leaves.lean:81:0: 'Dai604.wagnerExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9023/9026] Replayed Rims
+info: Rims.lean:92:0: 'Dai604.withRims' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9024/9026] Built Counting (3.8s)
+info: Counting.lean:146:0: 'Dai604.Frame.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9025/9026] Built Completion (3.6s)
+info: Completion.lean:88:0: 'Dai604.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completion.lean:89:0: 'Dai604.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completion.lean:90:0: 'Dai604.conditional604' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completion.lean:91:0: Dai604.conditional604 (step : Remaining) : Target
+Build completed successfully (9026 jobs).
